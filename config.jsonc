@@ -1,0 +1,123 @@
+// Omarchy-inspired fastfetch config for macOS
+// Nerd Fonts recommended for icons — falls back gracefully without them
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "macOS",
+    "color": {
+      "1": "yellow",
+      "2": "yellow"
+    },
+    "padding": {
+      "top": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": ": ",
+    "color": {
+      "keys": "yellow",
+      "title": "yellow"
+    },
+    "key": {
+      "width": 14
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "┌───────────────────────Hardware───────────────────────┐"
+    },
+    {
+      "type": "cpu",
+      "key": "  CPU",
+      "paddingLeft": 1
+    },
+    {
+      "type": "gpu",
+      "key": "  GPU",
+      "paddingLeft": 1
+    },
+    {
+      "type": "display",
+      "key": "  Display",
+      "paddingLeft": 1
+    },
+    {
+      "type": "disk",
+      "key": "  Disk",
+      "folders": "/",
+      "format": "{1} / {2} ({3})",
+      "paddingLeft": 1
+    },
+    {
+      "type": "memory",
+      "key": "  Memory",
+      "paddingLeft": 1
+    },
+    {
+      "type": "battery",
+      "key": "  Battery",
+      "paddingLeft": 1
+    },
+    {
+      "type": "custom",
+      "format": "└──────────────────────────────────────────────────────┘"
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "custom",
+      "format": "┌───────────────────────Software───────────────────────┐"
+    },
+    {
+      "type": "os",
+      "key": "  OS",
+      "paddingLeft": 1
+    },
+    {
+      "type": "shell",
+      "key": "  Shell",
+      "paddingLeft": 1
+    },
+    {
+      "type": "packages",
+      "key": "  Packages",
+      "paddingLeft": 1
+    },
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "circle"
+    },
+    {
+      "type": "custom",
+      "format": "└──────────────────────────────────────────────────────┘"
+    },
+    {
+      "type": "break"
+    },
+    {
+      "type": "custom",
+      "format": "┌─────────────────────Uptime / Age─────────────────────┐"
+    },
+    {
+      "type": "uptime",
+      "key": "  Uptime",
+      "paddingLeft": 1
+    },
+    {
+      "type": "command",
+      "key": "  OS Age",
+      "shell": "/bin/zsh",
+      "text": "INSTALL=$(stat -f %B /private/var/db/.AppleSetupDone 2>/dev/null); [[ -z \"$INSTALL\" || \"$INSTALL\" == \"0\" ]] && INSTALL=$(stat -f %B /); echo \"$(( ($(date +%s) - $INSTALL) / 86400 )) days\"",
+      "paddingLeft": 1
+    },
+    {
+      "type": "custom",
+      "format": "└──────────────────────────────────────────────────────┘"
+    }
+  ]
+}
